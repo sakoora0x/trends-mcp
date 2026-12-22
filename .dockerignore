@@ -1,0 +1,8 @@
+target
+.git
+.ax
+*.db
+*.db-shm
+*.db-wal
+.env
+dist

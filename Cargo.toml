@@ -1,0 +1,62 @@
+[package]
+name = "trends-mcp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Keyless, local-first trend intelligence MCP server: Google Trends, Autocomplete, News, Wikipedia, Hacker News, Bluesky, Lemmy, Mastodon, GitHub, Stack Exchange and arXiv in one fast Rust binary."
+license = "MIT"
+repository = "https://github.com/sakoora0x/trends-mcp"
+homepage = "https://github.com/sakoora0x/trends-mcp"
+documentation = "https://github.com/sakoora0x/trends-mcp#readme"
+keywords = ["mcp", "trends", "seo", "aeo", "research", "rust"]
+categories = ["command-line-utilities", "web-programming"]
+readme = "README.md"
+
+[lib]
+name = "trends_mcp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "trends-mcp"
+path = "src/main.rs"
+
+[features]
+default = ["http", "stdio"]
+stdio = []
+http = ["dep:axum"]
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", optional = true }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+directories = "6"
+futures = "0.3"
+quick-xml = "0.38"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip", "brotli", "deflate", "cookies"] }
+rmcp = { version = "3.17", default-features = false, features = ["server", "macros", "transport-io", "transport-streamable-http-server"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "net", "time", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+unicode-normalization = "0.1"
+url = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+panic = "abort"

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: "1"
+
+jobs:
+  fmt:
+    name: rustfmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --check
+
+  test:
+    name: test + clippy (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Offline tests (unit + MCP stdio protocol)
+        run: cargo test --locked --all-targets
+      - name: Release build
+        run: cargo build --release --locked
+      - name: CLI smoke test
+        run: |
+          ./target/release/trends-mcp --version
+          ./target/release/trends-mcp tools > /tmp/tools.json
+          ./target/release/trends-mcp doctor > /tmp/doctor.json
+          test "$(python3 -c 'import json;print(len(json.load(open("/tmp/tools.json"))["tools"]))')" = "32"

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.sakoora0x/trends-mcp",
+  "description": "Keyless, local-first trend intelligence MCP server: Google Trends, Autocomplete, News, Wikipedia, Hacker News, Bluesky, Lemmy, Mastodon, GitHub, Stack Exchange and arXiv in one Rust binary.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/sakoora0x/trends-mcp",
+  "repository": {
+    "url": "https://github.com/sakoora0x/trends-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/sakoora0x/trends-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
