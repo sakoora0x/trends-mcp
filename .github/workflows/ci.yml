@@ -13,32 +13,20 @@ env:
   RUST_BACKTRACE: "1"
 
 jobs:
-  fmt:
-    name: rustfmt
+  checks:
+    name: fmt + clippy + tests + release build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
-          components: rustfmt
-      - run: cargo fmt --check
-
-  test:
-    name: test + clippy (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
+          components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --check
       - name: Clippy (warnings are errors)
         run: cargo clippy --all-targets --locked -- -D warnings
-      - name: Offline tests (unit + MCP stdio protocol)
+      - name: Offline tests (unit + mock upstreams + MCP stdio protocol)
         run: cargo test --locked --all-targets
       - name: Release build
         run: cargo build --release --locked

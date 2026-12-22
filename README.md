@@ -437,7 +437,7 @@ tests/mcp_protocol.rs end-to-end stdio protocol test
 examples/live_sources.rs live upstream probe
 ```
 
-CI runs fmt, clippy with warnings as errors, the full offline test suite and release builds on Linux and macOS. Tagged releases build binaries and a container image (`.github/workflows/release.yml`).
+CI runs fmt, clippy with warnings as errors, the full offline test suite and a release build on Linux; development and testing are also done on macOS, and tagged releases build Linux, Apple Silicon macOS and Intel macOS binaries plus a container image (`.github/workflows/release.yml`).
 
 See [`AGENTS.md`](AGENTS.md) for the architecture and contribution rules, [`SKILL.md`](SKILL.md) for an agent-ready operating playbook and [`llms-install.md`](llms-install.md) for copy-paste client setup.
 
