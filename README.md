@@ -138,7 +138,7 @@ Every tool returns JSON with a stable envelope:
 }
 ```
 
-`_meta` also includes `stale_hits`/`stale_age_s` when expired cache data was served, and `rate_limited` with `retry_after_s` when an upstream refused a request. Every tool result has a `reason` (or an empty-data note) when it returns nothing, and `errors[]`/`_meta.warnings` when something was partial.
+`_meta` also includes `stale_hits`/`stale_age_s` when expired cache data was served, and `rate_limited` with `retry_after_s` when an upstream refused a request. Empty results explain themselves with a `reason` or `insight`; partial failures appear in `errors[]` and clamped inputs in `_meta.warnings`.
 
 ---
 

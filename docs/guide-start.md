@@ -39,7 +39,7 @@ Supported `timeframe` values: `now 1-H`, `now 4-H`, `now 1-d`, `now 7-d`, `today
 
 Every result contains `schema_version`, `generated_at`, `server_version`, `_meta`. `_meta` includes `tool`, `elapsed_ms`, `requests_made`, `cache_hit`, `cache_hits`, `cache_misses`, and when relevant `sources_touched`, `stale_hits`, `stale_age_s`, `rate_limited`, `warnings`.
 
-Empty results include a `reason`. Clamped inputs appear in `_meta.warnings`. Never invent data that the tool did not return.
+Empty results explain themselves with a `reason` or `insight`. Partial failures appear in `errors[]`, and clamped inputs appear in `_meta.warnings`. Never invent data that the tool did not return.
 
 ## MCP prompts and resources
 
