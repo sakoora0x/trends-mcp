@@ -1,5 +1,10 @@
 # trends-mcp
 
+[![CI](https://github.com/sakoora0x/trends-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sakoora0x/trends-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
+[![MCP](https://img.shields.io/badge/MCP-32%20tools%20%C2%B7%206%20prompts%20%C2%B7%205%20resources-6f42c1.svg)](https://modelcontextprotocol.io)
+
 **Keyless, local-first trend intelligence over MCP — Google Trends, Autocomplete, News, Wikipedia, Hacker News, Bluesky, Lemmy, Mastodon, GitHub, Stack Exchange and arXiv in one fast Rust binary.**
 
 `trends-mcp` turns "what should we write next?" into an evidence-backed decision. It discovers rising topics, mines real questions, finds answer-engine gaps, validates one topic with a go/no-go verdict, monitors changes over time, and keeps a local archive you own. No API keys, no accounts, no browser, no telemetry — just a single static binary and a SQLite file on your machine.
