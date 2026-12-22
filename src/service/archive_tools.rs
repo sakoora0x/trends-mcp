@@ -308,7 +308,7 @@ impl Service {
             } else {
                 reports.push(json!({
                     "seed": seed, "status": "no_history", "first_run": false, "changed": false,
-                    "reason": format!("No stored snapshot exists for this seed. Call again with refresh=true (the default) to capture the first one."),
+                    "reason": "No stored snapshot exists for this seed. Call again with refresh=true (the default) to capture the first one.",
                 }));
                 continue;
             };
